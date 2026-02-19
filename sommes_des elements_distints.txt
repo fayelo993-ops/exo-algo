@@ -1,0 +1,41 @@
+Algorithm SumDistinctAndDotProduct
+
+    Variables
+        Array1, Array2: array of integer
+        i, j: integer
+        sum: integer
+        found: boolean
+        n, dim: integer
+        v1, v2: array of real
+        ps: real
+
+    Procedure dot_product(v1, v2, ps) ps ← 0; For i from 0 to length(v1)-1 do ps ← ps + v1[i]*v2[i]; EndFor; EndProcedure
+
+   
+    Function dot_product_func(v1, v2) -> real ps ← 0; For i from 0 to length(v1)-1 do ps ← ps + v1[i]*v2[i]; EndFor; Return ps; EndFunction
+
+    BEGIN
+       
+        Array1 ← [3, 1, 7, 9]; Array2 ← [2, 4, 1, 9, 3]; sum ← 0
+        For i from 0 to length(Array1)-1 do found ← false; For j from 0 to length(Array2)-1 do If Array1[i] = Array2[j] then found ← true; EndIf; EndFor; If found = false then sum ← sum + Array1[i]; EndIf; EndFor
+        For i from 0 to length(Array2)-1 do found ← false; For j from 0 to length(Array1)-1 do If Array2[i] = Array1[j] then found ← true; EndIf; EndFor; If found = false then sum ← sum + Array2[i]; EndIf; EndFor
+        Output "Sum of distinct elements =", sum
+
+       
+        Input "Entrez le nombre de couples de vecteurs : ", n
+        For i from 1 to n do
+            Input "Entrez la dimension du vecteur : ", dim
+            Initialize v1[0..dim-1], v2[0..dim-1]
+            Input "Entrez les composantes de v1 : ", v1[0..dim-1]
+            Input "Entrez les composantes de v2 : ", v2[0..dim-1]
+
+            
+            Call dot_product(v1, v2, ps)
+            If ps = 0 then Output "Les vecteurs sont orthogonaux (procédure)." Else Output "Les vecteurs ne sont pas orthogonaux (procédure)."
+
+            
+            ps ← dot_product_func(v1, v2)
+            If ps = 0 then Output "Les vecteurs sont orthogonaux (fonction)." Else Output "Les vecteurs ne sont pas orthogonaux (fonction)."
+        EndFor
+
+    End

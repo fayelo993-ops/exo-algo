@@ -1,0 +1,118 @@
+Function sumDistinct(tab1, n1, tab2, n2) : integer
+Variables
+    i, j : integer
+    sum : integer
+    exists : boolean
+Begin
+
+    sum ← 0
+
+    For i ← 0 to n1 - 1 do
+        exists ← False
+        For j ← 0 to n2 - 1 do
+            If tab1[i] = tab2[j] then
+                exists ← True
+            EndIf
+        EndFor
+
+        If exists = False then
+            sum ← sum + tab1[i]
+        EndIf
+    EndFor
+
+    For i ← 0 to n2 - 1 do
+        exists ← False
+        For j ← 0 to n1 - 1 do
+            If tab2[i] = tab1[j] then
+                exists ← True
+            EndIf
+        EndFor
+
+        If exists = False then
+            sum ← sum + tab2[i]
+        EndIf
+    EndFor
+
+    Return sum
+
+EndFunction
+
+
+
+Function dot_product(v1, v2, n) : integer
+Variables
+    i : integer
+    ps : integer
+Begin
+
+    ps ← 0
+
+    For i ← 0 to n - 1 do
+        ps ← ps + v1[i] * v2[i]
+    EndFor
+
+    Return ps
+
+EndFunction
+
+
+
+Function checkOrthogonality(v1, v2, n) : string
+Variables
+    ps : integer
+Begin
+
+    ps ← dot_product(v1, v2, n)
+
+    If ps = 0 then
+        Return "Orthogonal"
+    Else
+        Return "Not Orthogonal"
+    EndIf
+
+EndFunction
+
+
+
+Algorithm Main
+Variables
+    n1, n2, n, m : integer
+    i, j : integer
+    tab1[100], tab2[100] : array of integer
+    v1[100], v2[100] : array of integer
+    result : integer
+    status : string
+Begin
+
+    Read n1
+    For i ← 0 to n1 - 1 do
+        Read tab1[i]
+    EndFor
+
+    Read n2
+    For i ← 0 to n2 - 1 do
+        Read tab2[i]
+    EndFor
+
+    result ← sumDistinct(tab1, n1, tab2, n2)
+    Print result
+
+
+    Read m
+
+    For i ← 1 to m do
+        Read n
+
+        For j ← 0 to n - 1 do
+            Read v1[j]
+        EndFor
+
+        For j ← 0 to n - 1 do
+            Read v2[j]
+        EndFor
+
+        status ← checkOrthogonality(v1, v2, n)
+        Print status
+    EndFor
+
+End
